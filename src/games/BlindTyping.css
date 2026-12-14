@@ -1,0 +1,380 @@
+/* =========================================
+   BLIND TYPING — GAME PAGE
+   Uses design tokens from index.css
+   ========================================= */
+
+.typing-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* ---- Top navigation bar ---- */
+.typing-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(6, 8, 16, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.typing-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+  height: 64px;
+}
+
+.typing-nav__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.typing-nav__back:hover {
+  color: var(--text-primary);
+  transform: translateX(-3px);
+}
+
+.typing-nav__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.typing-nav__brand-accent {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---- Game container ---- */
+.typing-game {
+  flex: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-xl);
+  text-align: center;
+  width: 100%;
+}
+
+.typing-game__title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.typing-game__instructions {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: var(--space-xl);
+}
+
+/* ---- Stats bar ---- */
+.typing-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+}
+
+.typing-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.typing-stat__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.typing-stat__value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.typing-stat__value--cyan {
+  color: var(--accent-cyan-light);
+}
+
+.typing-stat__value--violet {
+  color: var(--accent-violet-light);
+}
+
+.typing-stat__value--urgent {
+  color: var(--accent-rose);
+}
+
+/* ---- Typing stage ---- */
+.typing-stage {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  box-shadow: var(--shadow-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: text;
+}
+
+.typing-stage--correct {
+  border-color: rgba(16, 185, 129, 0.7);
+  box-shadow: 0 0 28px rgba(16, 185, 129, 0.25);
+}
+
+.typing-stage--wrong {
+  border-color: rgba(244, 63, 94, 0.75);
+  box-shadow: 0 0 24px rgba(244, 63, 94, 0.25);
+}
+
+.typing-stage__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.typing-stage__status {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.typing-mode-toggle {
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.typing-mode-toggle:hover {
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+}
+
+.typing-mode-toggle--active {
+  background: var(--accent-violet-dim);
+  border-color: rgba(124, 58, 237, 0.45);
+  color: var(--accent-violet-light);
+}
+
+.typing-word {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  margin-bottom: var(--space-md);
+  user-select: none;
+}
+
+.typing-char {
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  padding: 0 1px;
+  transition: color 100ms ease, border-color 100ms ease;
+}
+
+.typing-char--active {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent-cyan-light);
+}
+
+.typing-char--correct {
+  color: #34d399;
+}
+
+.typing-char--wrong {
+  color: #fb7185;
+  border-bottom-color: #fb7185;
+}
+
+.typing-next {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: var(--space-lg);
+}
+
+.typing-next span {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.typing-input-wrap {
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.typing-input {
+  width: 100%;
+  padding: 0.85rem 1.15rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.1rem;
+  text-align: center;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.typing-input::placeholder {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.typing-input:focus {
+  border-color: var(--accent-violet-light);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+}
+
+/* ---- Result screen ---- */
+.typing-result {
+  padding: var(--space-2xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-2xl);
+  margin-bottom: var(--space-xl);
+  animation: fadeInUp 0.45s ease-out forwards;
+}
+
+.typing-result__icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+.typing-result__title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: var(--space-xs);
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.typing-result__subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: var(--space-xl);
+}
+
+.typing-result__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.typing-result__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.typing-result__stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.typing-result__stat-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+/* ---- Actions ---- */
+.typing-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.typing-restart {
+  min-width: 150px;
+  justify-content: center;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 560px) {
+  .typing-nav__inner {
+    padding: 0 var(--space-md);
+    height: 56px;
+  }
+
+  .typing-game {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .typing-game__title {
+    font-size: 1.6rem;
+  }
+
+  .typing-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+    padding: var(--space-md);
+  }
+
+  .typing-stat__value {
+    font-size: 1.25rem;
+  }
+
+  .typing-stage {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .typing-result__stats {
+    grid-template-columns: 1fr;
+  }
+}

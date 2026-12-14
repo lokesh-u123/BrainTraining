@@ -1,0 +1,199 @@
+/* ===========================
+   DAILY OVERVIEW
+   =========================== */
+.daily-overview {
+  position: relative;
+}
+
+.daily-overview__header {
+  text-align: center;
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.daily-overview__title {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.daily-overview__desc {
+  font-size: 1rem;
+  max-width: 480px;
+}
+
+.daily-overview__sample-note {
+  color: var(--text-muted);
+  font-size: 0.85em;
+  font-style: italic;
+}
+
+.daily-overview__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+/* Stat Card */
+.daily-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  overflow: hidden;
+  transition: all var(--transition-base);
+  cursor: default;
+}
+
+.daily-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.daily-card__icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform var(--transition-base);
+}
+
+.daily-card:hover .daily-card__icon-wrap {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.daily-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.daily-card__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.daily-card__value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.daily-card__subtext {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-top: 0.1rem;
+}
+
+.daily-card__bg-accent {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  right: -30px;
+  bottom: -30px;
+  opacity: 0.08;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+.daily-card:hover .daily-card__bg-accent {
+  opacity: 0.15;
+}
+
+/* Violet variant */
+.daily-card--violet {
+  border-color: rgba(124, 58, 237, 0.2);
+}
+
+.daily-card--violet .daily-card__icon-wrap {
+  background: rgba(124, 58, 237, 0.15);
+  color: var(--accent-violet-light);
+}
+
+.daily-card--violet:hover {
+  border-color: rgba(124, 58, 237, 0.4);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(124, 58, 237, 0.15);
+}
+
+.daily-card--violet .daily-card__bg-accent {
+  background: var(--accent-violet);
+}
+
+/* Amber variant */
+.daily-card--amber {
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.daily-card--amber .daily-card__icon-wrap {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+}
+
+.daily-card--amber:hover {
+  border-color: rgba(245, 158, 11, 0.35);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(245, 158, 11, 0.12);
+}
+
+.daily-card--amber .daily-card__bg-accent {
+  background: var(--accent-amber);
+}
+
+/* Emerald variant */
+.daily-card--emerald {
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.daily-card--emerald .daily-card__icon-wrap {
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+}
+
+.daily-card--emerald:hover {
+  border-color: rgba(16, 185, 129, 0.35);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(16, 185, 129, 0.12);
+}
+
+.daily-card--emerald .daily-card__bg-accent {
+  background: var(--accent-emerald);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .daily-overview__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .daily-card__value {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .daily-overview__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-card {
+    padding: 1.5rem;
+  }
+}
